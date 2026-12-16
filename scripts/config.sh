@@ -116,7 +116,7 @@ PORT="${PORT:-8888}"
 # Adapter: alesha-pro/Looped-Qwen3.8-Flash-Next (MIT), pinned by revision and SHA-256; its card recommends 2 passes for thinking prompts.
 # What it costs: at 2 passes the extra slots add about a third to the attention cache and decode runs at ~67 tok/s against ~86 upstream-measured at
 # 1 pass; TensorFold refuses the adapter with tp, slide, paging, the decode graph and pockets. fp8 KV with the adapter is this
-# recipe's patch 0015 and has not been tested on a GPU (KV_DTYPE=bf16 is the tested setting). LOOP=1 defaults to a 65,536-token window and 2 requests; raise CONTEXT or PARALLEL yourself if the memory check allows.
+# recipe's patch 0015; checked on a GPU (see the CHANGELOG), but the published loop numbers are bf16 (KV_DTYPE=bf16). LOOP=1 defaults to a 65,536-token window and 2 requests; raise CONTEXT or PARALLEL yourself if the memory check allows.
 LOOP="${LOOP:-0}"
 [[ "$LOOP" =~ ^[01]$ ]] || { echo "LOOP must be 0 or 1, not $LOOP" >&2; exit 1; }
 LOOP_PASSES="${LOOP_PASSES:-2}"

@@ -5,9 +5,9 @@ Newest first. This recipe serves one DGX Spark. The image is `tensorfold-qwen38:
 
 ## Unreleased
 
-**Patch 0015: fp8 KV with the loop adapter (untested).**
+**Patch 0015: fp8 KV with the loop adapter.**
 `--kv-cache fp8` is no longer refused with `--loop-passes >= 2`, and `LOOP=1` now defaults to fp8 KV like the stock setup. The adapter's extra
-cache slots and kept states are sized in the engine's format instead of bf16. Not yet built or run on a GPU; `KV_DTYPE=bf16` is the tested setting.
+cache slots and kept states are sized in the engine's format instead of bf16. Run on a GB10 with `LOOP=1`, bf16 and fp8: `exact.py --pad 3000`, `needle.py` (60k), `prompt_reuse.py` and `toolcheck.py` pass on both. fp8 cuts a stream's KV from 3.02 to 1.99 GiB at a 65,536-token window; 3 of 6 greedy replies differ from bf16 (fp8 is lossy) and are stable across serial, no-draft and concurrent runs. Vision, PDF and video with the loop on fp8, and quality beyond these checks, were not measured; the published loop numbers are bf16.
 
 **2026-12-11: TensorFold v1.4.2, and the opt-in loop adapter (`LOOP=1`).**
 The pin moves from v1.2.7 to v1.4.2 (`4781e283`). The patches were rebased one release at a time: `0001` (vision FP4 tower) was retired at v1.3.4,

@@ -1,4 +1,4 @@
-flashnext: --kv-cache fp8 with --loop-adapter (NOT YET QUALIFIED on a GPU)
+flashnext: --kv-cache fp8 with --loop-adapter (qualified on a GPU, see CHANGELOG)
 
 0003 refused --kv-cache fp8 with --loop-passes >= 2 (Fp8KvWithLoopAdapter). The sequence's extra attention slots are already
 allocated, written, read and snapshotted in the engine's --kv-cache format, so this drops the refusal and sizes the extra
